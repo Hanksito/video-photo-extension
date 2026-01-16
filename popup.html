@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>📥 Media Downloader</h1>
+      <p class="subtitle">Descarga imágenes y videos de esta página</p>
+    </header>
+
+    <!-- Tab Navigation -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="quick">🔍 Escaneo Rápido</button>
+      <button class="tab-btn" data-tab="advanced">🎬 Videos Avanzados</button>
+    </div>
+
+    <!-- Quick Scan Tab -->
+    <div id="quickTab" class="tab-content active">
+      <div class="controls">
+        <button id="scanBtn" class="btn btn-primary">
+          <span class="icon">🔍</span>
+          Escanear Página
+        </button>
+        <div class="filters">
+          <label class="filter-option">
+            <input type="checkbox" id="filterImages" checked>
+            <span>Imágenes</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" id="filterVideos" checked>
+            <span>Videos</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="stats" class="stats hidden">
+        <span id="imageCount" class="stat-item">📷 0 imágenes</span>
+        <span id="videoCount" class="stat-item">🎬 0 videos</span>
+      </div>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Escaneando página...</p>
+      </div>
+
+      <div id="results" class="results hidden">
+        <div class="results-header">
+          <h2>Recursos Encontrados</h2>
+          <button id="downloadAllBtn" class="btn btn-small">Descargar Todo</button>
+        </div>
+        <div id="mediaList" class="media-list"></div>
+      </div>
+
+      <div id="empty" class="empty hidden">
+        <p>😕 No se encontraron imágenes o videos en esta página</p>
+      </div>
+    </div>
+
+    <!-- Advanced Videos Tab -->
+    <div id="advancedTab" class="tab-content">
+      <div class="controls">
+        <button id="detectVideosBtn" class="btn btn-primary">
+          <span class="icon">🎯</span>
+          Detectar Videos
+        </button>
+        <div id="platformInfo" class="platform-info hidden">
+          <span id="platformBadge" class="platform-badge"></span>
+          <span id="platformText" class="platform-text"></span>
+        </div>
+      </div>
+
+      <div id="advancedLoading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Extrayendo videos...</p>
+      </div>
+
+      <div id="advancedResults" class="results hidden">
+        <div class="results-header">
+          <h2>Videos Detectados</h2>
+          <button id="downloadAllVideosBtn" class="btn btn-small">Descargar Todos</button>
+        </div>
+        <div id="advancedVideoList" class="media-list"></div>
+      </div>
+
+      <div id="advancedEmpty" class="empty hidden">
+        <p>😕 No se pudieron extraer videos de esta página</p>
+        <p class="hint">Intenta con YouTube, Twitter, Instagram, Vimeo, o TikTok</p>
+      </div>
+
+      <div id="platformWarning" class="warning-box hidden">
+        <p><strong>⚠️ Advertencia:</strong></p>
+        <p id="warningText"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="video-extractors.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
